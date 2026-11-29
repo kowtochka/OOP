@@ -5,8 +5,9 @@ class BudgetStudent : public Student
 {
 public:
     BudgetStudent(const std::string &name, int scholarship);
-    std::string getStatus() const;
-    int getScholarship() const;
+    std::string getStatus() const override;
+    int getTuition() const override;
+    int getScholarship() const override;
 
 private:
     int scholarship_;

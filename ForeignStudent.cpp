@@ -1,7 +1,7 @@
 #include "ForeignStudent.h"
 
-ForeignStudent::ForeignStudent(const std::string &name, const std::string &country)
-    : Student(name), country_(country) {}
+ForeignStudent::ForeignStudent(const std::string &name, const std::string &country, int baseTuition)
+    : Student(name), country_(country), tuition_(baseTuition * 3 / 2) {}
 
 std::string ForeignStudent::getStatus() const
 {
@@ -10,7 +10,7 @@ std::string ForeignStudent::getStatus() const
 
 int ForeignStudent::getTuition() const
 {
-    return 300000;
+    return tuition_;
 }
 
 const std::string &ForeignStudent::getCountry() const

@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 #include "Professor.h"
 #include "Course.h"
 #include "Student.h"
@@ -29,7 +30,7 @@ int main()
     BudgetStudent alice("Alice", 1500);
     PaidStudent bob("Bob", 200000);
     BudgetStudent gleb("Gleb", 1200);
-    ForeignStudent john("John", "USA");
+    ForeignStudent john("John", "USA", 200000);
 
     alice.enroll(&courseOOP);
     courseOOP.enrollStudent(&alice);
@@ -48,7 +49,7 @@ int main()
     courseOOP.enrollStudent(&john);
 
     std::cout << "=== Students ===\n";
-    Student *all_students[] = {&alice, &bob, &gleb, &john};
+    std::vector<Student *> all_students = {&alice, &bob, &gleb, &john};
 
     int total_tuition = 0;
     for (Student *s : all_students)
