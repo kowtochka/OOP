@@ -15,8 +15,8 @@ public:
     const std::vector<Course *> &getCourses() const;
     int getCourseCount() const;
 
-    virtual std::string getStatus() const;
-    virtual int getTuition() const;
+    virtual std::string getStatus() const = 0;
+    virtual int getTuition() const = 0;
     virtual int getScholarship() const;
 
 private:
