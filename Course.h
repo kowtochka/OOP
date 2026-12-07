@@ -9,7 +9,9 @@ class Course
 {
 public:
     Course(const std::string &name, Professor *prof);
-    ~Course() = default;
+    ~Course();
+    Course(const Course &) = delete;
+    Course &operator=(const Course &) = delete;
 
     void addTopic(const std::string &topic);
     void enrollStudent(Student *s);
@@ -19,10 +21,12 @@ public:
     const Professor *getProfessor() const;
     const std::vector<Student *> &getStudents() const;
     int getStudentCount() const;
+    static int getCount();
 
 private:
     std::string name_;
     std::vector<std::string> topics_;
     Professor *professor_;
     std::vector<Student *> students_;
+    static int count_;
 };

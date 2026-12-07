@@ -1,7 +1,19 @@
 #include "Student.h"
 #include "Course.h"
+#include "BudgetStudent.h"
+#include "PaidStudent.h"
 
-Student::Student(const std::string &name) : name_(name) {}
+int Student::count_ = 0;
+
+Student::Student(const std::string &name) : name_(name)
+{
+    ++count_;
+}
+
+Student::~Student()
+{
+    --count_;
+}
 
 void Student::enroll(Course *c)
 {
@@ -18,4 +30,11 @@ void Student::enroll(Course *c)
 const std::string &Student::getName() const { return name_; }
 const std::vector<Course *> &Student::getCourses() const { return courses_; }
 int Student::getCourseCount() const { return static_cast<int>(courses_.size()); }
-int Student::getScholarship() const { return 0; }
+int Student::getCount() { return count_; }
+
+std::string Student::getStatusSummary()
+{
+    return "Total students: " + std::to_string(getCount()) +
+           " (Budget: " + std::to_string(BudgetStudent::getCount()) +
+           ", Paid: " + std::to_string(PaidStudent::getCount()) + ")";
+}
