@@ -3,17 +3,20 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Обратная связь</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styl.css">
 </head>
 
 <body>
 
-    <header>
+    <header class="block">
         <h1>Обратная связь</h1>
         <nav>
-            <a href="index.html">На главную</a> |
-            <a href="portfolio.html">Проекты</a>
+            <ul>
+                <li><a href="dex.html">На главную</a></li>
+                <li><a href="portfolio.html">Проекты</a></li>
+            </ul>
         </nav>
     </header>
 
@@ -32,13 +35,13 @@
                     <label for="msg">Сообщение:</label><br>
                     <textarea id="msg" name="msg"></textarea>
                 </p>
-                <button type="submit">Отправить</button>
+                <button class="btn" type="submit">Отправить</button>
             </form>
         </section>
     </main>
 
     <footer>
-        <address>
+        <address class="block">
             Контакты: <a href="mailto:beslerkostai@gmail.com">beslerkostai@gmail.com</a>
         </address>
     </footer>

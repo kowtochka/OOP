@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <script src="java.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Котокликер</title>
+    <meta name="description"
+        content="Браузерная idle-игра про котиков. Кликай по рыжему коту, покупай улучшения и строй кошачью империю.">
+    <link rel="icon" href="favicon.jpg">
+    <link rel="stylesheet" href="styl.css">
+</head>
+
+<body>
+
+    <header>
+        <h1 id="main-title">Котокликер</h1>
+        <p class="title-ellipsis">Кликай по котику и строй кошачью империю</p>
+        <nav>
+            <ul>
+                <li><a href="portfolio.html">Смотреть проекты</a></li>
+                <li><a href="feedback.html">Обратная связь</a></li>
+                <li><button id="themeButton" class="btn" type="button">Тема</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <main>
+        <section class="block">
+            <h2>Кликер</h2>
+            <p>Котиков: <strong id="catsCount">0</strong></p>
+            <p>В секунду: <strong id="cpsCount">0</strong></p>
+            <button id="clickBtn" class="btn" type="button">Кликнуть по котику (+1)</button>
+            <button id="toggleHintBtn" class="btn" type="button" aria-expanded="false">Подробнее о кликах</button>
+            <p id="hintText" hidden>
+                Нажимай на кнопку клика, чтобы копить «котиков», и трать их на улучшения справа.
+            </p>
+        </section>
+
+        <section class="block">
+            <h2>Магазин улучшений</h2>
+            <p>Всего куплено штук: <strong id="totalBought">0</strong></p>
+            <p>Сумма покупок: <strong id="totalSpent">0</strong> котиков</p>
+            <ul id="shopList" class="shop-list"></ul>
+        </section>
+
+        <section class="block">
+            <h2>Избранное</h2>
+            <ul id="favoritesList"></ul>
+        </section>
+    </main>
+
+    <button id="toTop" class="btn to-top" type="button" hidden>Наверх</button>
+
+    <footer>
+        <div class="footer-links">
+            <address>
+                Автор проекта: <a href="mailto:beslerkostai@gmail.com">beslerkostai@gmail.com</a>
+            </address>
+            <p><small>© 2026 Котокликер. Все котики защищены.</small></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
